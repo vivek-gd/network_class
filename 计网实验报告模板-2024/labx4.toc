@@ -1,0 +1,11 @@
+\contentsline {chapter}{\numberline {1}实验4:基于套接字的网络程序设计}{1}{chapter.1}%
+\contentsline {section}{\numberline {1}实验目的}{1}{section.1.1}%
+\contentsline {section}{\numberline {2}实验条件}{1}{section.1.2}%
+\contentsline {section}{\numberline {3}\text {tcp\_client}代码分析}{1}{section.1.3}%
+\contentsline {section}{\numberline {4}\text {tcp\_server}代码分析}{3}{section.1.4}%
+\contentsline {section}{\numberline {5}\text {udp\_client}代码分析}{5}{section.1.5}%
+\contentsline {section}{\numberline {6}\text {udp\_server}代码分析}{8}{section.1.6}%
+\contentsline {section}{\numberline {7}实验报告内容及原理}{9}{section.1.7}%
+\contentsline {section}{\numberline {8}实验结论及心得体会}{10}{section.1.8}%
+\contentsline {section}{\numberline {9}结果截图}{11}{section.1.9}%
+\contentsfinish 

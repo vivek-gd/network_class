@@ -1,0 +1,26 @@
+\contentsline {chapter}{实验1:Wireshark软件使用与ARP协议分析}{1}{chapter*.1}%
+\contentsline {section}{\numberline {1}ping网关}{2}{section.0.1}%
+\contentsline {subsection}{\numberline {1.1}ping 127.0.0.1 （TCP/IP协议是否正常）}{2}{subsection.0.1.1}%
+\contentsline {subsection}{\numberline {1.2}ping 本机IP （本地配置和安装是否正常）}{2}{subsection.0.1.2}%
+\contentsline {subsection}{\numberline {1.3}ping 局域网内其他IP }{3}{subsection.0.1.3}%
+\contentsline {subsection}{\numberline {1.4}ping 网关IP （与路由器的连通是否正常）}{3}{subsection.0.1.4}%
+\contentsline {subsection}{\numberline {1.5}ping 远程IP （访问internet是否成功，如：百度IP地址） }{4}{subsection.0.1.5}%
+\contentsline {subsection}{\numberline {1.6}ping 网络域名 （访问internet是否成功，如：百度） }{4}{subsection.0.1.6}%
+\contentsline {subsection}{\numberline {1.7}ping localhost （主机host是否配置成功） }{5}{subsection.0.1.7}%
+\contentsline {subsection}{\numberline {1.8}其他 }{5}{subsection.0.1.8}%
+\contentsline {section}{\numberline {2}分析以太网帧的格式}{6}{section.0.2}%
+\contentsline {subsection}{\numberline {2.1}捕获过滤器}{6}{subsection.0.2.1}%
+\contentsline {subsection}{\numberline {2.2}捕获所有tcp包}{7}{subsection.0.2.2}%
+\contentsline {subsection}{\numberline {2.3}显示过滤器}{7}{subsection.0.2.3}%
+\contentsline {subsection}{\numberline {2.4}以太帧格式分析}{8}{subsection.0.2.4}%
+\contentsline {section}{\numberline {3}arp协议实验}{10}{section.0.3}%
+\contentsline {subsection}{\numberline {3.1}arp -a或arp –g}{10}{subsection.0.3.1}%
+\contentsline {subsection}{\numberline {3.2}arp –a IP地址——特定的ip地址}{11}{subsection.0.3.2}%
+\contentsline {subsection}{\numberline {3.3}arp删除操作}{12}{subsection.0.3.3}%
+\contentsline {section}{\numberline {4}相关问题和解决方法}{13}{section.0.4}%
+\contentsline {subsection}{\numberline {4.1}添加ARP动态表项}{13}{subsection.0.4.1}%
+\contentsline {subsection}{\numberline {4.2}添加ARP静态表项}{13}{subsection.0.4.2}%
+\contentsline {subsection}{\numberline {4.3}arp -d删除报错}{13}{subsection.0.4.3}%
+\contentsline {subsection}{\numberline {4.4}arp -d删除报错}{13}{subsection.0.4.4}%
+\contentsline {subsection}{\numberline {4.5}ping 网络域名 （访问internet是否成功，如：百度） }{14}{subsection.0.4.5}%
+\contentsfinish 

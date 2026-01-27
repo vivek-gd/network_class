@@ -1,0 +1,546 @@
+%!TEX program = xelatex
+\documentclass[a4paper,12pt]{report}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}
+\usepackage{adjustbox}
+\usepackage{indentfirst} 
+\usepackage{ctex}
+%\usepackage{xeCJK}
+\usepackage{times}
+\usepackage{graphicx,float}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+% \usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{array}
+\usepackage{fontspec,xunicode,xltxtra}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage[titletoc]{appendix}
+\usepackage[top=30mm,bottom=30mm,left=20mm,right=20mm]{geometry}
+\usepackage{cite}
+\usepackage{listings}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode} % 插入代码
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt minus 0.1pt
+
+
+%---------------------------------------------------------------------
+%	页眉页脚设置
+%---------------------------------------------------------------------
+\fancypagestyle{plain}{
+	\pagestyle{fancy}      %改变章节首页页眉
+}
+
+\pagestyle{fancy}
+\lhead{\kaishu~``计算机网络''实验报告~}
+\rhead{\kaishu~~实验4}
+\cfoot{\thepage}
+
+%---------------------------------------------------------------------
+%	章节标题设置
+%---------------------------------------------------------------------
+\titleformat{\chapter}{\centering\zihao{-1}\heiti}{实验\chinese{chapter}}{1em}{}
+\titlespacing{\chapter}{0pt}{*0}{*6}
+
+%---------------------------------------------------------------------
+%	摘要标题设置
+%---------------------------------------------------------------------
+\renewcommand{\abstractname}{\zihao{-3} 摘\quad 要}
+
+%---------------------------------------------------------------------
+%	参考文献设置
+%---------------------------------------------------------------------
+\renewcommand{\bibname}{\zihao{2}{\hspace{\fill}参\hspace{0.5em}考\hspace{0.5em}文\hspace{0.5em}献\hspace{\fill}}}
+
+%---------------------------------------------------------------------
+%	引用文献设置为上标
+%---------------------------------------------------------------------
+\makeatletter
+\def\@cite#1#2{\textsuperscript{[{#1\if@tempswa , #2\fi}]}}
+\makeatother
+
+%---------------------------------------------------------------------
+%	目录页设置
+%---------------------------------------------------------------------
+\titlecontents{chapter}[0em]{\songti\zihao{-4}}{\thecontentslabel\ }{}
+{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+\titlecontents{section}[2em]{\vspace{0.1\baselineskip}\songti\zihao{-4}}{\thecontentslabel\ }{}
+{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+\titlecontents{subsection}[4em]{\vspace{0.1\baselineskip}\songti\zihao{-4}}{\thecontentslabel\ }{}
+{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+
+\renewcommand\thesection{\arabic{section}}
+\renewcommand\thesubsection{\arabic{section}.\arabic{subsection}}
+
+\begin{document}
+%---------------------------------------------------------------------
+%	封面设置
+%---------------------------------------------------------------------
+\begin{titlepage}
+	\begin{center}
+		
+    \includegraphics[width=1.0\textwidth]{figure/nankai.jpg}\\
+    % \vspace{10mm}
+    % \textbf{\zihao{2}\kaishu{软件学院}}\\[0.8cm]
+    \vspace{50mm}
+    \textbf{\zihao{1}\heiti{ 《计算机网络》实验报告}}\\[1cm]
+    \textbf{\zihao{2}\heiti{ (2024\textasciitilde2025学年第一学期)}}\\[1cm]
+    %\textbf{\zihao{2}\heiti{ 实验1: Wireshark软件使用与ARP协议分析}}\\[2cm]
+	\vspace{\fill}
+	
+\setlength{\extrarowheight}{2mm}
+{\songti\zihao{3}	
+\begin{tabular}{rl}
+
+	{\makebox[4\ccwd][s]{实验名称：}}& ~\kaishu 基于套接字的网络程序设计\\
+	{\makebox[4\ccwd][s]{学\qquad 院：}}& ~\kaishu 软件学院\\
+		{\makebox[4\ccwd][s]{姓\qquad 名：}}& ~\kaishu 郭威威\\
+
+    {\makebox[4\ccwd][s]{学\qquad 号：}}& ~\kaishu 2414308 \\
+
+	{\makebox[4\ccwd][s]{指导老师：}} & ~\kaishu 张圣林\\
+
+\end{tabular}
+ }\\[2cm]
+\vspace{\fill}
+\zihao{4}
+%2023\textasciitilde 2023秋季学期\\
+%使用\LaTeX 撰写于
+    \today
+	\end{center}	
+\end{titlepage}
+
+
+%---------------------------------------------------------------------
+%  目录页
+%---------------------------------------------------------------------
+\tableofcontents % 生成目录
+
+%---------------------------------------------------------------------
+%  实验一
+%---------------------------------------------------------------------
+\chapter{实验4:基于套接字的网络程序设计}
+\setcounter{page}{1}
+\begin{spacing}{1.5}
+\songti\zihao{-4}
+
+%\section{分工情况}
+ %\begin{itemize}
+ %	\item 张三：
+ %	\item 李四：
+ %	\item 六六：
+ %\end{itemize}
+\section{实验目的}
+熟悉基于 Python 进行 UDP 套接字编程的基础知识，掌握使用 UDP 套接字发送和接收数据包，
+以及设置正确的套接字超时，了解 Ping 应用程序的基本概念，并理解其在简单判断网络状态，例如
+计算数据包丢失率等统计数据方面的意义。
+熟悉基于 Python 进行 TCP 套接字编程的基础知识，理解 HTTP 报文格式，能基于 Python 编写
+一个可以一次响应一个 HTTP 请求，并返回静态文件的简单 Web 服务器。
+
+\section{实验条件}
+pycharm
+
+
+
+%\begin{figure}[H]
+%  \centering
+%\includegraphics[max size={\textwidth}{\textheight},width=\linewidth]{four/image20241210152807579.png}\caption{TCP数据}\label{pic2}
+%\end{figure}
+\lstset{
+    breaklines=true,
+    postbreak=\space\space\space\space,
+    basicstyle=\footnotesize\ttfamily,
+    columns=fullflexible,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    frame=none,
+    backgroundcolor=\color[RGB]{245,245,244},
+    keywordstyle=\color[RGB]{40,40,255},
+    numberstyle=\footnotesize\color{darkgray},
+    commentstyle=\it\color[RGB]{0,96,96},
+    stringstyle=\rmfamily\slshape\color[RGB]{128,0,0},
+    showstringspaces=false,
+    language=Python,
+    linewidth=\linewidth,  % 设置代码块宽度为文本宽度
+    xleftmargin=2em       % 设置左边距为2em
+}
+
+
+\section{\text{tcp\_client}代码分析}
+
+
+
+\begin{lstlisting}
+import time
+import socket
+
+# 服务器主机地址，使用本地回环地址127.0.0.1，
+# 意味着客户端与服务器运行在同一台机器上进行通信测试
+serverName = "127.0.0.1"  
+# 服务器监听的端口号，这里指定为6121端口，可根据实际服务器配置进行调整
+serverPort = 6121  
+
+# 创建客户端套接字对象，
+# 指定使用IPv4协议族（socket.AF_INET）以及TCP协议（socket.SOCK_STREAM）
+clientsocket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)  
+# 发起连接，将客户端套接字连接到指定的服务器地址和端口组合上
+clientsocket.connect((serverName, serverPort))
+
+# 定义要获取文件的路径，此处为相对简单的示例路径，
+# 实际应用中需确保路径准确且服务器能正确处理对应资源
+fetch_file = "/myfile.html"  
+
+# 构造HTTP请求的首行，按照HTTP/1.1协议格式，使用GET方法来请求指定的文件
+requestRow = "Get " + fetch_file + " HTTP/1.1\r\n"  
+
+# 构造HTTP请求的头部信息，包含多个重要字段，
+# 如主机、用户代理、连接保持方式以及接受语言等
+firstRow = (
+    "Host:localhost\r\n"
+    "User-agent:Microsoft Edge/100.0.1185.36\r\n"
+    "Connection:keep-alive\r\n"
+    "Accept-language:ch\r\n\r\n"
+)
+
+# 将请求首行和头部信息拼接起来，形成完整的、符合格式要求的HTTP请求消息内容
+requestMessages = requestRow + firstRow  
+
+# 记录请求开始时间，
+# 借助time.perf_counter()函数获取高精度时间戳，用于后续准确计算往返时间（RTT）
+start = time.perf_counter()  
+# 把HTTP请求消息编码为字节流，
+# 这是因为网络传输要求数据以字节形式发送，然后发送给服务器
+clientsocket.send(requestMessages.encode())  
+
+# 从服务器接收响应消息，设置接收缓冲区大小为1024字节，
+# 实际中可按需调整该大小以确保完整接收数据
+responseMessage = clientsocket.recv(1024)  
+# 记录请求结束时间，同样使用time.perf_counter()获取高精度时间戳
+end = time.perf_counter()  
+
+# 计算并打印往返时间（RTT），即从发送请求到接收到响应所耗费的时间，以秒为单位展示结果
+print("RTT:", end - start, "s")  
+
+# 对服务器响应的报文进行解码（假设其编码格式为UTF-8），
+# 并打印出来，便于查看响应的具体内容
+print("响应报文：\n", responseMessage.decode("utf-8"), sep="")  
+
+# 以写入模式打开一个名为'localHtml.html'的本地文件，
+# 若文件不存在则自动创建该文件
+with open('localHtml.html', 'w') as f:
+    # 对服务器响应的消息进行解码，转换为字符串类型，方便后续进一步处理操作
+    message = responseMessage.decode()  
+    # 将响应消息字符串按照换行符（\r\n）进行分割，
+    # 形成列表，便于按HTTP报文格式提取相应部分内容
+    message = message.split("\r\n")  
+    # 简单地取分割后的最后一个元素作为要保存的内容，
+    # 实际情况中需依据HTTP报文准确格式及服务器具体实现来精准判断
+    content = message[-1]  
+    # 将提取的内容写入到本地文件中
+    f.write(content)  
+
+# 关闭客户端套接字，释放相关网络资源，结束与服务器的连接
+clientsocket.close()
+\end{lstlisting}
+
+\section{\text{tcp\_server}代码分析}
+\begin{lstlisting}
+import socket
+import time
+
+# 参数socket.AF_INET表示使用IPv4协议族，
+# 参数socket.SOCK_STREAM表示使用TCP协议，
+#创建服务器端的TCP套接字对象
+serverSocket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)  
+# 定义服务器监听的端口号，这里设置为6121，
+#端口号是用于在网络通信中区分不同应用程序或服务的标识
+serverPort = 6121  
+# 将服务器套接字绑定到指定的IP地址（空字符串表示本机的所有可用IP地址）和端口号上，
+#使得服务器能够在该端口监听客户端连接请求
+serverSocket.bind(("", serverPort))  
+'''开始监听客户端连接请求，
+参数10表示服务器允许同时排队等待处理的最大连接数，
+超过这个数量的新连接将被暂时拒绝'''
+serverSocket.listen(10)  
+'''接受客户端的连接请求，
+此方法会阻塞程序执行，直到有客户端连接成功，
+返回一个新的套接字对象（用于和该客户端通信）
+和客户端的地址信息（IP地址和端口号）'''
+connectionSocket, address = serverSocket.accept()  
+
+try:
+    # 接收客户端发送的请求消息，缓冲区大小设置为1024字节，
+    #然后将接收到的字节数据解码为字符串
+    #（假设客户端发送的是文本数据且编码为默认的编码格式，比如UTF-8等）
+    message = connectionSocket.recv(1024).decode()  
+    # 从请求消息中提取出请求的文件名，
+    #通常HTTP请求中文件路径在请求行的第二个元素位置（以空格分隔），
+    #这里简单地通过空格分割字符串来获取
+    filename = message.split()[1]  
+    # 以读取模式打开客户端请求的文件
+    #（去掉文件名开头的斜杠，因为在本地文件系统中路径格式可能不需要这个斜杠开头），
+    #使用with语句可以确保文件使用完毕后自动关闭，避免资源泄露
+    with open(filename[1:], "r") as f:  
+        content = f.read()
+    # 构造HTTP响应的状态行，状态码200表示请求成功，"OK"是对应的状态描述
+    stateRow = "HTTP/1.1 200 OK\r\n"  
+    # 构造HTTP响应的头部信息，
+    #包含连接状态、日期（通过time模块获取当前日期并格式化）、服务器标识、文件最后修改时间
+    #（这里写死了一个示例时间，实际应用中应该获取真实的文件修改时间）、
+    内容长度（通过获取读取文件内容的长度来确定）
+    #以及内容类型（这里设置为html）等字段，每个字段占一行，最后以两个换行符结束头部信息
+    firstRow = "Connection close\r\nDate:" + time.strftime("%Y-%m-%d", time.localtime(time.time())) + "\r\n服务器:Apache/1.3.0 (Windows)\r\nLast-Modified:monday,28 Novermber 2022\r\nContent-Length:" + str(len(content)) + "\r\nContent-Type:html\r\n\r\n"  
+    # 将状态行、头部信息和文件内容拼接起来，形成完整的要发送给客户端的响应数据
+    outputdata = stateRow + firstRow + content  
+    # 将响应数据编码为字节流（因为网络传输需要字节数据）并发送给客户端
+    connectionSocket.send(outputdata.encode())  
+    # 关闭与当前客户端的连接套接字，释放相关资源
+    connectionSocket.close()  
+except IOError:
+    '''如果在打开文件过程中出现I/O错误（比如文件不存在等情况），
+    捕获该异常并执行以下代码块，打印错误提示信息'''
+    print("[ERROR]The file being fetched is not existed.")  
+    '''以读取模式打开一个自定义的错误页面文件（这里假设名为error.html），
+    同样使用with语句确保文件正确关闭'''
+    with open("error.html", "r") as f:  
+        content = f.read()
+        '''构造HTTP响应的状态行，状态码404表示文件未找到，
+        "Not Found"是对应的状态描述'''
+        stateRow = "HTTP/1.1 404 Not Found\r\n"  
+        # 重新构造HTTP响应的头部信息，结构和前面成功响应时类似，
+        #但状态行和部分信息有所不同，用于指示客户端请求的文件不存在的情况
+        firstRow = "Connection close\r\nDate:" + time.strftime("%Y-%m-%d", time.localtime(time.time())) + "\r\n服务器:Apache/1.3.0 (Windows)\r\nLast-Modified:monday,28 Novermber 2022\r\nContent-Length:" + str(len(content)) + "\r\nContent-Type:html\r\n\r\n"  
+       '''将状态行、头部信息和错误页面文件内容拼接起来，
+        形成完整的响应数据发送给客户端'''
+        outputdata = stateRow + firstRow + content  
+        connectionSocket.send(outputdata.encode())  
+        connectionSocket.close()
+\end{lstlisting}
+
+
+\section{\text{udp\_client}代码分析}
+\begin{lstlisting}
+import socket
+import time
+
+'''创建一个基于IPv4协议族、使用UDP协议的套接字对象，
+UDP是一种无连接的、不可靠的传输协议，
+适用于一些对实时性要求较高但对数据完整性和顺序要求相对没那么严格的场景
+'''
+clientSocket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)  
+'''设置套接字接收数据的超时时间为1秒，即如果在发送数据后1秒内没有接收到响应，
+就会抛出异常，以此来模拟最长往返时延的限制情况
+'''
+clientSocket.settimeout(1)  
+# 用于统计超时（丢包）的次数，初始化为0
+count = 0  
+'''
+用于标记是否是第一次成功接收到响应，
+初始化为0，表示还未开始接收有效数据，后面用于初始化最小和最大往返时延的计算
+'''
+start = 0  
+''' 用于累计所有成功接收响应的往返时延总和，
+初始化为0，后续通过累加每次的往返时延来计算平均值'''
+totaltime = 0  
+
+# 循环发送10次测试消息，模拟多次网络探测过程
+for i in range(10):  
+    print("test_" + str(i))
+  '''获取当前时间戳，用于记录发送测试消息的时间点，
+    time.time()返回从1970年1月1日0时0分0秒到当前时刻的秒数（浮点数表示）'''
+    t1 = time.time()  
+    '''将字符串"ping"编码为字节流（因为UDP传输数据需要字节格式），
+    并发送到指定的服务器地址（这里是本地回环地址127.0.0.1）和端口（10000），
+    sendto方法用于UDP套接字发送数据，
+    参数分别为要发送的数据和接收方的地址（IP地址和端口号组成的元组）'''
+    clientSocket.sendto("ping".encode("utf-8"), ("127.0.0.1", 10000))  
+    try:
+        '''尝试接收服务器返回的响应消息以及发送方的地址信息
+        （这里因为是发送到本地回环地址的固定端口，所以主要是获取响应内容），
+        recvfrom方法用于UDP套接字接收数据，参数指定接收缓冲区大小，这里设置为1024字节，
+        它会阻塞程序执行直到接收到数据或者超时（由前面设置的1秒超时时间决定）'''
+        message, address = clientSocket.recvfrom(1024)  
+    except:
+       '''如果在接收数据时超时（超过了前面设置的1秒），就会捕获到异常，
+       执行以下代码块，打印提示信息表示超时（即此次发送的数据可能丢失了，模拟丢包情况）'''
+        print("out of time!!!")  
+        # 丢包次数加1
+        count = count + 1  
+        # 使用continue语句跳过本次循环后续的代码，直接进入下一次循环，继续发送下一次测试消息
+        continue  
+    # 获取接收到响应消息时的时间戳，用于和发送时间戳对比计算往返时延
+    t2 = time.time()  
+
+    # 如果是第一次成功接收到响应（start为0表示第一次）
+    if (start == 0):  
+      '''初始化最小往返时延和最大往返时延，
+      这里先简单地将本次往返时延的一半作为初始值
+        （因为UDP是无连接的，严格来说往返路径不一定完全对称，但此处简单这样计算），
+        后续会根据更多次的结果进行调整'''
+        mintime = (t2 - t1) / 2  
+        maxtime = (t2 - t1) / 2  
+        # 将start标记为1，表示已经有了第一次成功接收的情况，后续不再进行这个初始化操作
+        start = 1  
+    # 如果本次计算得到的往返时延的一半小于当前记录的最小往返时延
+    elif ((t2 - t1) / 2 < mintime):  
+        # 更新最小往返时延为本次计算的值
+        mintime = (t2 - t1) / 2  
+    # 如果本次计算得到的往返时延的一半大于当前记录的最大往返时延
+    elif ((t2 - t1) / 2 > maxtime):  
+        # 更新最大往返时延为本次计算的值
+        maxtime = (t2 - t1) / 2  
+    # 将本次往返时延的一半累加到总往返时延中，用于后续计算平均往返时延
+    totaltime = totaltime + (t2 - t1) / 2  
+   ''' 打印本次往返时延的一半的值，保留15位小数（可以根据实际精度需求调整），
+    方便查看每次的具体时延情况'''
+    print('t2-t1%.15f' % ((t2 - t1) / 2))  
+
+# 打印最小往返时延的值，转换为字符串类型输出
+print('min_RRT:' + str(mintime))  
+# 打印最大往返时延的值，转换为字符串类型输出
+print('max_RRT:' + str(maxtime))  
+'''计算并打印平均往返时延，
+通过总往返时延除以成功接收响应的次数（总次数10减去丢包次数count）得到平均值'''
+print('average_RRT:' + str(totaltime / (10 - count)))  
+# 计算并打印丢包率，通过丢包次数除以总发送次数（10次）得到丢包率，以字符串形式输出
+print('packet loss rate:' + str(count / 10))
+\end{lstlisting}
+
+\section{\text{udp\_server}代码分析}
+\begin{lstlisting}
+
+
+
+import socket
+import random
+
+''' 创建一个基于IPv4协议族、使用UDP协议的套接字对象，
+UDP是一种无连接、不可靠的传输协议，
+适用于一些实时性要求较高但对数据完整性和顺序要求相对没那么严格的场景''' 
+serverSocket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)  
+''' 将服务器套接字绑定到本地所有可用IP地址（空字符串表示）和端口10000上，
+使得服务器能够在该端口监听客户端发送过来的UDP数据包''' 
+serverSocket.bind(('', 10000))  
+
+`''进入一个无限循环，持续监听并处理客户端发送的UDP数据包，
+只要服务器运行，就会一直循环执行以下逻辑'''
+while True:  
+   '''生成一个随机整数，范围在0到10之间（包含0和10），
+    这个随机数用于模拟数据包丢失的情况，后续根据它的值来决定是否向客户端回传数据'''
+    rand = random.randint(0, 10)  
+    ''' 接收客户端发送过来的UDP数据包以及客户端的地址信息（包含客户端的IP地址和端口号），
+    recvfrom方法用于UDP套接字接收数据，参数指定接收缓冲区大小，
+    这里设置为1024字节，该方法会阻塞程序执行，直到接收到数据为止''' 
+    message, address = serverSocket.recvfrom(1024)  
+    print("接收的消息{}\n".format(message))
+    print("接收的地址{}\n".format(address))
+   ''' 将接收到的消息内容转换为大写形式，
+   这里假设消息是文本数据且编码格式能够正确支持字符串操作，
+   如果消息是其他类型的数据（比如二进制非文本数据），
+   这样的操作可能会出错，需要根据实际情况进一步判断和处理''' 
+    message = message.upper()  
+    ''' 自定义模拟数据丢失情况，
+    当生成的随机数rand小于4（即取值为0、1、2、3这四种情况）时，模拟数据包丢失， 
+    执行以下代码块中的continue语句，跳过本次循环后续向客户端回传数据的操作，
+    直接进入下一次循环，等待接收下一个客户端数据包''' 
+    if rand < 4:  
+        print("数据包丢失")
+        continue  
+    ''' 如果随机数rand大于等于4，说明不模拟丢包情况，
+    正常将转换为大写后的消息回传给发送该数据包的客户端，
+    sendto方法用于UDP套接字发送数据，
+    参数分别为要发送的数据和接收方的地址（即之前接收到的客户端地址信息）''' 
+    serverSocket.sendto(message, address)  
+
+    ''' 以下这行代码被注释掉了，如果取消注释，
+    它会将接收消息的地址重新赋值为('192.168.56.1', 8080)，
+    这可能不符合实际需求，
+    因为正常情况下应该回传给发送消息的客户端地址（即前面获取到的address），
+    如果这样赋值，就会将数据发送到这个固定的地址，
+    而不是原始发送数据包的客户端，所以这里大概率是错误或者调试过程中遗留的代码，
+    具体需要根据实际应用场景进一步确认其用途和正确性''' 
+    # address = ('192.168.56.1', 8080)
+\end{lstlisting}
+
+
+\section{实验报告内容及原理}
+基于 UDP 的无连接客户/服务器在 Python 实现中的工作流程如下：
+1. 首先在服务器端通过调用 socket() 创建套接字来启动一个服务器；
+2. 服务器调用 bind() 指定服务器的套接字地址，然后调用 recvfrom() 等待接收数据。
+3. 在客户端调用 socket() 创建套接字，然后调用 sendto() 向服务器发送数据。
+4. 服务器接收到客户端发来的数据后，调用 sendto() 向客户发送应答数据。
+5. 客户调用 recVfrom() 接收服务器发来的应答数据。
+6. 一旦数据传输结束，服务器和客户通过调用 c1ose() 来关闭套接字。
+
+基于 TCP 的面向客户端/服务器在 Python 实现中的的工作流程是：
+1. 首先在服务器端通过调用 socket() 创建套接字来启动一个服务器；
+2. 服务器调用 bind() 绑定指定服务器的套接字地址（IP 地址 + 端口号）；
+3. 服务器调用 1isten() 做好侦听准备，同时规定好请求队列的长度；
+4. 服务器进入阻塞状态，等待客户的连接请求；
+5. 服务器通过 accept() 来接收连接请求，并获得客户的 socket 地址。
+6. 在客户端通过调用 socket() 创建套接字；
+7. 客户端调用 connect() 和服务器建立连接。
+8. 连接建立成功后，客户端和服务器之间通过调用 read() 和 Write() 来接收和发送数据。
+9. 数据传输结束后，服务器和客户各自通过调用 c1ose() 关闭套接字。
+
+
+\section{实验结论及心得体会}
+通过本次实验掌握和了解了基于python进行UDP、TCP套接字编程的知识，掌握使用 UDP 套接字发送和接收数据包，以ࣿ设置正确的套接字超时，了解了 Ping 应用程序的基本概念，理解了 HTTP 报文格式，能基于 Python 编写一个可以一次响应一个 HTTP 请求，并返回静态文件的简单 Web 服务器。
+
+
+
+\section{结果截图}
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{!}{%
+    \includegraphics{four/image20241210152244731.png}%
+  }
+  \caption{UDP数据}\label{pic1}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{!}{%
+    \includegraphics{four/image20241210152807579.png}%
+  }
+  \caption{TCP数据}\label{pic2}
+\end{figure}
+\end{spacing}
+
+
+%---------------------------------------------------------------------
+%  参考文献设置
+%---------------------------------------------------------------------
+% \addcontentsline{toc}{chapter}{参考文献}
+
+% \begin{thebibliography}{99}
+% \songti \zihao{-4} 	
+% 	\bibitem{Leslie.{1994}}
+% 	Leslie Lamport. LATEX: A Document Preparation System.AddisonWesley, Reading, Massachusetts, second edition, 1994, ISBN 0-201-52983-1.
+	
+% 	\bibitem{Donald.{1984}}
+% 	Donald E. Knuth. The TEXbook, Volume A of Computers and Typesetting,Addison Wesley, Reading, Massachusetts, second edition, 1984,ISBN 0-201-13448-9.
+
+	
+% \end{thebibliography}
+
+%---------------------------------------------------------------------
+%  附录设置
+%---------------------------------------------------------------------
+% \titleformat{\chapter}{\heiti\Large}{附录~\Alph{chapter}}{11pt}{\Large}
+% \titlespacing{\chapter}{0pt}{*-4}{*4}
+
+% \lstset{breaklines}                %自动将长的代码行换行排版
+% \lstset{extendedchars=false}
+% \lstset{language=Matlab}
+% \renewcommand{\thechapter}{附录\Alph{chapter}.}
+% \appendix
+% \begin{appendix}
+	
+	
+
+% \end{appendix}
+		
+
+\end{document}

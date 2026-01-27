@@ -1,0 +1,295 @@
+%!TEX program = xelatex
+\documentclass[a4paper,12pt]{report}
+%\documentclass[utf8,a4paper,12pt] {report}
+\usepackage{indentfirst} 
+\usepackage{ctex}
+\usepackage{xeCJK}
+\usepackage{times}
+\usepackage{graphicx,float}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{array}
+\usepackage{fontspec,xunicode,xltxtra}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage[titletoc]{appendix}
+\usepackage[top=30mm,bottom=30mm,left=20mm,right=20mm]{geometry}
+\usepackage{cite}
+\usepackage{listings}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode} % 插入代码
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt minus 0.1pt
+\usepackage{hyperref}
+
+
+
+
+%---------------------------------------------------------------------
+%	页眉页脚设置
+%---------------------------------------------------------------------
+\fancypagestyle{plain}{
+	\pagestyle{fancy}      %改变章节首页页眉
+}
+
+\pagestyle{fancy}
+\lhead{\kaishu~``计算机网络''实验报告~}
+\rhead{\kaishu~~实验1}
+\cfoot{\thepage}
+
+%---------------------------------------------------------------------
+%	章节标题设置
+%---------------------------------------------------------------------
+\titleformat{\chapter}{\centering\zihao{-1}\heiti}{实验\chinese{chapter}}{1em}{}
+\titlespacing{\chapter}{0pt}{*0}{*6}
+
+%---------------------------------------------------------------------
+%	摘要标题设置
+%---------------------------------------------------------------------
+\renewcommand{\abstractname}{\zihao{-3} 摘\quad 要}
+
+%---------------------------------------------------------------------
+%	参考文献设置
+%---------------------------------------------------------------------
+\renewcommand{\bibname}{\zihao{2}{\hspace{\fill}参\hspace{0.5em}考\hspace{0.5em}文\hspace{0.5em}献\hspace{\fill}}}
+
+%---------------------------------------------------------------------
+%	引用文献设置为上标
+%---------------------------------------------------------------------
+\makeatletter
+\def\@cite#1#2{\textsuperscript{[{#1\if@tempswa , #2\fi}]}}
+\makeatother
+
+%---------------------------------------------------------------------
+%	目录页设置
+%---------------------------------------------------------------------
+\hypersetup{
+    colorlinks=true, % 设置为true则超链接显示为彩色，false则显示为带边框的框
+    linkcolor=blue, % 链接文本的颜色
+    citecolor=green, % 引用文献链接的颜色
+    filecolor=magenta, % 文件链接的颜色
+    urlcolor=cyan % 网址链接的颜色
+}%设置超链接样式
+\titlecontents{chapter}[0em]{\songti\zihao{-4}}{\thecontentslabel\ }{}
+{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+\titlecontents{section}[2em]{\vspace{0.1\baselineskip}\songti\zihao{-4}}{\thecontentslabel\ }{}
+{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+\titlecontents{subsection}[4em]{\vspace{0.1\baselineskip}\songti\zihao{-4}}{\thecontentslabel\ }{}
+{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+
+\renewcommand\thesection{\arabic{section}}
+\renewcommand\thesubsection{\arabic{section}.\arabic{subsection}}
+\setCJKmainfont[BoldFont = SimHei]{SimSun}
+\begin{document}
+%---------------------------------------------------------------------
+%	封面设置
+%---------------------------------------------------------------------
+\begin{titlepage}
+	\begin{center}
+		
+    \includegraphics[width=1.0\textwidth]{figure/nankai.jpg}\\
+    %\vspace{10mm}
+    %\textbf{\zihao{2}\kaishu{软件学院}}\\[0.8cm]
+    \vspace{50mm}
+    \textbf{\zihao{1}\heiti{ 《计算机网络》实验报告}}\\[1cm]
+    \textbf{\zihao{2}\heiti{ (2024\textasciitilde2025学年第一学期)}}\\[1cm]
+    %\textbf{\zihao{2}\heiti{ 实验1: Wireshark软件使用与ARP协议分析}}\\[2cm]
+	\vspace{\fill}
+	
+\setlength{\extrarowheight}{2mm}
+{\songti\zihao{3}	
+\begin{tabular}{rl}
+
+	{\makebox[4\ccwd][s]{实验名称：}}& ~\kaishu IP 与 ICMP 分析\\
+	{\makebox[4\ccwd][s]{学\qquad 院：}}& ~\kaishu 软件学院\\
+		{\makebox[4\ccwd][s]{姓\qquad 名：}}& ~\kaishu 郭威威\\
+
+    {\makebox[4\ccwd][s]{学\qquad 号：}}& ~\kaishu 2414308 \\
+
+	{\makebox[4\ccwd][s]{指导老师：}} & ~\kaishu 张圣林\\
+
+\end{tabular}
+ }\\[2cm]
+\vspace{\fill}
+\zihao{4}
+2024\textasciitilde 2025秋季学期\\
+使用\LaTeX 撰写于
+    \today
+	\end{center}	
+\end{titlepage}
+
+
+%---------------------------------------------------------------------
+%  目录页
+%---------------------------------------------------------------------
+\tableofcontents % 生成目录
+
+%---------------------------------------------------------------------
+%  实验一
+%---------------------------------------------------------------------
+%\chapter*{实验1:Wireshark软件使用与ARP协议分析}
+%\addcontentsline{toc}{chapter}{实验1:Wireshark软件使用与ARP协议分析} % 将实验章节添加到目录
+\setcounter{page}{1}
+\begin{spacing}{1.5}
+\songti\zihao{-4}
+
+%\section{分工情况}
+ %\begin{itemize}
+ %	\item 张三：
+ %	\item 李四：
+ %	\item 六六：
+ %\end{itemize}
+\section{命名}\label{ux547dux540d}
+
+R1 配置图
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118204839927.png}}
+
+R2 配置图
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118205016134.png}}
+
+R3 配置图
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118205107996.png}}
+
+\section{接口配置 IP
+地址}\label{ux63a5ux53e3ux914dux7f6e-ip-ux5730ux5740}
+
+\subsection{为路由器 R1 的两个接口配置 IP
+地址}\label{ux4e3aux8defux7531ux5668-r1-ux7684ux4e24ux4e2aux63a5ux53e3ux914dux7f6e-ip-ux5730ux5740}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118213011989.png}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118213112744.png}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118213203185.png}}
+
+\subsection{为路由器 R2 的 GE0、GE1 接口配置 IP
+地址。}\label{ux4e3aux8defux7531ux5668-r2-ux7684-ge0ge1-ux63a5ux53e3ux914dux7f6e-ip-ux5730ux5740}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118213317857.png}}
+
+\subsection{为路由器 R3 的 GE0、GE1 接口配置 IP
+地址。}\label{ux4e3aux8defux7531ux5668-r3-ux7684-ge0ge1-ux63a5ux53e3ux914dux7f6e-ip-ux5730ux5740}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118213419631.png}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118213452481.png}}
+
+\subsection{用 disp ip rout
+检查路由表。}\label{ux7528-disp-ip-rout-ux68c0ux67e5ux8defux7531ux8868}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118213526749.png}}
+
+\subsection{使用 ping 命令和 traceRT
+命令来验证}\label{ux4f7fux7528-ping-ux547dux4ee4ux548c-tracert-ux547dux4ee4ux6765ux9a8cux8bc1}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118213633336.png}}
+
+\section{动态路由}\label{ux52a8ux6001ux8defux7531}
+
+\subsection{输入的命令和输出（截屏）}\label{ux8f93ux5165ux7684ux547dux4ee4ux548cux8f93ux51faux622aux5c4fuxff09}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241122234603638.png}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241122234701506.png}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241122234832138.png}}
+
+\subsection{（R1
+路由表截屏）}\label{r1-ux8defux7531ux8868ux622aux5c4fuxff09-1}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241122235005985.png}}
+
+\subsection{（R2
+路由表截屏）}\label{r2-ux8defux7531ux8868ux622aux5c4fuxff09}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241122235136009.png}}
+
+（R3 路由表截屏）
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241122235225995.png}}
+
+\subsection{验证 PC1 和 PC2 可以 ping
+通}\label{ux9a8cux8bc1-pc1-ux548c-pc2-ux53efux4ee5-ping-ux901a}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241122235450857.png}}
+
+\section{动态路由（OSPF）}\label{ux52a8ux6001ux8defux7531ospfuxff09}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241123000032401.png}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241123000607035.png}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241123000650253.png}}
+
+\subsection{为 3 个路由器分别配置动态路由协议
+ospf。}\label{ux4e3a-3-ux4e2aux8defux7531ux5668ux5206ux522bux914dux7f6eux52a8ux6001ux8defux7531ux534fux8bae-ospf}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241123005102313.png}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241123005309856.png}}
+
+\subsection{网络收敛ping}\label{ux7f51ux7edcux6536ux655bping}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241123005512625.png}}
+
+\subsection{（R1
+路由表截屏）}\label{r1-ux8defux7531ux8868ux622aux5c4fuxff09-2}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241123005842514.png}}
+
+（R2 路由表截屏）
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241123005934943.png}}
+
+（R3 路由表截屏）
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241123005959335.png}}
+
+
+\end{spacing}
+
+
+
+
+
+
+
+%---------------------------------------------------------------------
+%  参考文献设置
+%---------------------------------------------------------------------
+% \addcontentsline{toc}{chapter}{参考文献}
+
+% \begin{thebibliography}{99}
+% \songti \zihao{-4} 	
+% 	\bibitem{Leslie.{1994}}
+% 	Leslie Lamport. LATEX: A Document Preparation System.AddisonWesley, Reading, Massachusetts, second edition, 1994, ISBN 0-201-52983-1.
+	
+% 	\bibitem{Donald.{1984}}
+% 	Donald E. Knuth. The TEXbook, Volume A of Computers and Typesetting,Addison Wesley, Reading, Massachusetts, second edition, 1984,ISBN 0-201-13448-9.
+
+	
+% \end{thebibliography}
+
+%---------------------------------------------------------------------
+%  附录设置
+%---------------------------------------------------------------------
+% \titleformat{\chapter}{\heiti\Large}{附录~\Alph{chapter}}{11pt}{\Large}
+% \titlespacing{\chapter}{0pt}{*-4}{*4}
+
+% \lstset{breaklines}                %自动将长的代码行换行排版
+% \lstset{extendedchars=false}
+% \lstset{language=Matlab}
+% \renewcommand{\thechapter}{附录\Alph{chapter}.}
+% \appendix
+% \begin{appendix}
+	
+	
+
+% \end{appendix}
+		
+
+\end{document}

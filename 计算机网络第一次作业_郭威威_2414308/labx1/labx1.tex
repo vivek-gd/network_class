@@ -1,0 +1,404 @@
+%!TEX program = xelatex
+\documentclass[a4paper,12pt]{report}
+\usepackage{indentfirst} 
+\usepackage{ctex}
+%\usepackage{xeCJK}
+\usepackage{times}
+\usepackage{graphicx,float}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+% \usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{array}
+\usepackage{fontspec,xunicode,xltxtra}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage[titletoc]{appendix}
+\usepackage[top=30mm,bottom=30mm,left=20mm,right=20mm]{geometry}
+\usepackage{cite}
+\usepackage{listings}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode} % 插入代码
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt minus 0.1pt
+\usepackage{hyperref}
+
+
+
+%---------------------------------------------------------------------
+%	页眉页脚设置
+%---------------------------------------------------------------------
+\fancypagestyle{plain}{
+	\pagestyle{fancy}      %改变章节首页页眉
+}
+
+\pagestyle{fancy}
+\lhead{\kaishu~``计算机网络''实验报告~}
+\rhead{\kaishu~~实验1}
+\cfoot{\thepage}
+
+%---------------------------------------------------------------------
+%	章节标题设置
+%---------------------------------------------------------------------
+\titleformat{\chapter}{\centering\zihao{-1}\heiti}{实验\chinese{chapter}}{1em}{}
+\titlespacing{\chapter}{0pt}{*0}{*6}
+
+%---------------------------------------------------------------------
+%	摘要标题设置
+%---------------------------------------------------------------------
+\renewcommand{\abstractname}{\zihao{-3} 摘\quad 要}
+
+%---------------------------------------------------------------------
+%	参考文献设置
+%---------------------------------------------------------------------
+\renewcommand{\bibname}{\zihao{2}{\hspace{\fill}参\hspace{0.5em}考\hspace{0.5em}文\hspace{0.5em}献\hspace{\fill}}}
+
+%---------------------------------------------------------------------
+%	引用文献设置为上标
+%---------------------------------------------------------------------
+\makeatletter
+\def\@cite#1#2{\textsuperscript{[{#1\if@tempswa , #2\fi}]}}
+\makeatother
+
+%---------------------------------------------------------------------
+%	目录页设置
+%---------------------------------------------------------------------
+\hypersetup{
+    colorlinks=true, % 设置为true则超链接显示为彩色，false则显示为带边框的框
+    linkcolor=blue, % 链接文本的颜色
+    citecolor=green, % 引用文献链接的颜色
+    filecolor=magenta, % 文件链接的颜色
+    urlcolor=cyan % 网址链接的颜色
+}%设置超链接样式
+\titlecontents{chapter}[0em]{\songti\zihao{-4}}{\thecontentslabel\ }{}
+{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+\titlecontents{section}[2em]{\vspace{0.1\baselineskip}\songti\zihao{-4}}{\thecontentslabel\ }{}
+{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+\titlecontents{subsection}[4em]{\vspace{0.1\baselineskip}\songti\zihao{-4}}{\thecontentslabel\ }{}
+{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+
+\renewcommand\thesection{\arabic{section}}
+\renewcommand\thesubsection{\arabic{section}.\arabic{subsection}}
+
+\begin{document}
+%---------------------------------------------------------------------
+%	封面设置
+%---------------------------------------------------------------------
+\begin{titlepage}
+	\begin{center}
+		
+    \includegraphics[width=1.0\textwidth]{figure/nankai.jpg}\\
+    % \vspace{10mm}
+    % \textbf{\zihao{2}\kaishu{软件学院}}\\[0.8cm]
+    \vspace{50mm}
+    \textbf{\zihao{1}\heiti{ 《计算机网络》实验报告}}\\[1cm]
+    \textbf{\zihao{2}\heiti{ (2024\textasciitilde2025学年第一学期)}}\\[1cm]
+    %\textbf{\zihao{2}\heiti{ 实验1: Wireshark软件使用与ARP协议分析}}\\[2cm]
+	\vspace{\fill}
+	
+\setlength{\extrarowheight}{2mm}
+{\songti\zihao{3}	
+\begin{tabular}{rl}
+
+	{\makebox[4\ccwd][s]{实验名称：}}& ~\kaishu Wireshark软件使用与ARP协议分析\\
+	{\makebox[4\ccwd][s]{学\qquad 院：}}& ~\kaishu 软件学院\\
+		{\makebox[4\ccwd][s]{姓\qquad 名：}}& ~\kaishu 郭威威\\
+
+    {\makebox[4\ccwd][s]{学\qquad 号：}}& ~\kaishu 2414308 \\
+
+	{\makebox[4\ccwd][s]{指导老师：}} & ~\kaishu 张圣林\\
+
+\end{tabular}
+ }\\[2cm]
+\vspace{\fill}
+\zihao{4}
+2024\textasciitilde 2025秋季学期\\
+使用\LaTeX 撰写于
+    \today
+	\end{center}	
+\end{titlepage}
+
+
+%---------------------------------------------------------------------
+%  目录页
+%---------------------------------------------------------------------
+\tableofcontents % 生成目录
+
+%---------------------------------------------------------------------
+%  实验一
+%---------------------------------------------------------------------
+%\chapter*{实验1:Wireshark软件使用与ARP协议分析}
+%\addcontentsline{toc}{chapter}{实验1:Wireshark软件使用与ARP协议分析} % 将实验章节添加到目录
+\setcounter{page}{1}
+\begin{spacing}{1.5}
+\songti\zihao{-4}
+
+%\section{分工情况}
+ %\begin{itemize}
+ %	\item 张三：
+ %	\item 李四：
+ %	\item 六六：
+ %\end{itemize}
+\section{ping网关}
+\subsection{ping 127.0.0.1 （TCP/IP协议是否正常）}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101012521374.png}\caption{ping 127.0.0.1}   
+\label{pic1}
+\end{figure}
+
+\subsection{ping 本机IP  （本地配置和安装是否正常）}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101012811913.png}\caption{ping 本机IP  （本地配置和安装是否正常）}   
+\label{pic2}
+\end{figure}
+
+\subsection{ping 局域网内其他IP }
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101105202300.png}\caption{ping 局域网内其他IP}   
+\label{pic3}
+\end{figure}
+
+\subsection{ping 网关IP （与路由器的连通是否正常）}	
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101105453707.png}\caption{ping 网关IP （与路由器的连通是否正常）}   
+\label{pic4}
+\end{figure}
+
+\subsection{ping 远程IP （访问internet是否成功，如：百度IP地址） }
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101112658061.png}\caption{ping 远程IP （访问internet是否成功，如：百度IP地址）}   
+\label{pic5}
+\end{figure}
+
+\subsection{ping 网络域名 （访问internet是否成功，如：百度） }
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101112009920.png}\caption{ping 网络域名 （访问internet是否成功，如：百度）}   
+\label{pic7}
+\end{figure}
+
+
+
+\subsection{ping localhost  （主机host是否配置成功） }
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101112228702.png}\caption{ping localhost  （主机host是否配置成功）}   
+\label{pic8}
+\end{figure}
+Ping [localhost](https://localhost/)的意义：“[localhost](https://localhost/)” 是一个特殊的主机名，它始终指向本地计算机的回环地址。在 IPv4 中，回环地址是 127.0.0.1；在 IPv6 中，是::1。当你 ping“[localhost](https://localhost/)” 时，实际上是在测试本地计算机上的网络协议栈是否正确配置，以及本地主机名是否能正确解析到回环地址。这个测试主要用于检查本地计算机自身的网络功能是否正常，与外部网络连接无关。
+
+\subsection{其他 }
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101113218051.png}\caption{ping -k [hostlist,]}   
+\label{pic9}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101113358923.png}\caption{ping -n 10 -w 300 [目标IP地址]}   
+\label{pic10}
+\end{figure}
+
+\section{分析以太网帧的格式}
+\subsection{捕获过滤器}
+关闭和开启混杂模式：打开wireshark，点击（捕获）——Options（选项），然后进行如下图操作。
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241031192913235.png}\caption{捕获过滤器1}   
+\label{pic11}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241031192933958.png}\caption{捕获过滤器2}   
+\label{pic12}
+\end{figure}
+
+\subsection{捕获所有tcp包}
+捕获所有tcp包（其他如arp/udp/http/dns等同理）
+
+遇到问题：不仅显示了tcp还显示了tlsv1.2
+
+解决办法：经查询得知：这是因为 Wireshark 认为这些依赖于 TCP 的协议在一定程度上也属于 TCP 相关的流量范畴。Wireshark 的显示过滤器在判断是否显示一个数据包时，是基于数据包的协议层次结构和关联关系。对于显示过滤器中的 “tcp” 条件，它不仅会显示纯 TCP 协议的数据包，还会显示那些使用 TCP 作为传输层协议的其他高级协议（如 TLS）的数据包。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241031193209340.png}\caption{捕获所有tcp包}   
+\label{pic13}
+\end{figure}
+
+\subsection{显示过滤器}
+
+按协议进行过滤
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241031221823552.png}\caption{snmp || dns || icmp 显示SNMP或DNS或ICMP封包}   
+\label{pic14}
+\end{figure}
+
+按属性值进行过滤
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241031222410472.png}\caption{ip.addr==10.22.31.123}   
+\label{pic15}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101000045589.png}\caption{arp过滤}   
+\label{pic16}
+\end{figure}
+
+\subsection{以太帧格式分析}
+mac层
+目的地址 “ca:38:27:2b:99:3d” 的第一个字节 “ca” 转换为二进制。十六进制 “ca” 转换为二进制是 “11001010”。观察这个二进制数的最低位（最右边的一位），这里是 “0”。根据单播 MAC 地址的判断规则，单播 MAC 地址第一个字节的最低位为 “0”。
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101002224065.png}\caption{mac层}   
+\label{pic17}
+\end{figure}
+
+网络层
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101004513927.png}\caption{网络层}   
+\label{pic18}
+\end{figure}
+
+传输层
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101011327647.png}\caption{传输层}   
+\label{pic19}
+\end{figure}
+
+
+
+\section{arp协议实验}
+\subsection{arp -a或arp –g}
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101114045177.png}\caption{arp -a或arp –g}   
+\label{pic20}
+\end{figure}
+
+
+\subsection{arp –a IP地址——特定的ip地址}
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101114155911.png}\caption{arp –a IP地址——特定的ip地址}   
+\label{pic21}
+\end{figure}
+
+\subsection{arp删除操作}
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241031180741586.png}\caption{arp删除操作}   
+\label{pic22}
+\end{figure}
+
+\end{spacing}
+
+
+
+
+
+\section{相关问题和解决方法}
+\zihao{-4}\songti
+\subsection{添加ARP动态表项}
+原因：本地局域网其他ip不可访问
+
+\subsection{添加ARP静态表项}
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101133054723.png}\caption{添加ARP静态表项}   
+\label{pic23}
+\end{figure}
+可能原因：本地安全策略进行了限制。
+
+\subsection{arp -d删除报错}
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241031180357560.png}\caption{arp -d删除报错}   
+\label{pic24}
+\end{figure}
+解决方案：使用管理员权限打开cmd再进行删除操作
+\subsection{arp -d删除报错}
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241031180357560.png}\caption{arp -d删除报错}   
+\label{pic24}
+\end{figure}
+
+\subsection{ping 网络域名 （访问internet是否成功，如：百度） }
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101111642827.png}\caption{ping 网络域名 百度(出问题）}   
+\label{pic6}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm]{figure/image-20241101112009920.png}\caption{ping 网络域名 （访问internet是否成功，如：百度）}   
+\label{pic7}
+\end{figure}
+
+遇到问题：ping [baidu.com](https://baidu.com/)出问题，ping www.baidu.com 没问题，之后在ping baidu.com 正常
+
+原因分析：
+
+第一次ping时和后面指向了不同的集群
+
+1. `www.baidu.com`是百度的一个二级域名，其中`www`是一种常见的主机名前缀，表示这是一个提供万维网服务的主机。而`baidu.com`是顶级域名，当我们访问一个网站时，无论使用顶级域名还是二级域名，在域名系统（DNS）中都可以被正确解析为对应的 IP 地址。百度公司在配置域名解析时，将`baidu.com`和`www.baidu.com`都指向了其服务器的 IP 地址，所以无论使用哪种方式，最终都能找到百度的服务器。
+2. 网络配置和服务器设置：网站所有者可以根据自己的需求和网络架构进行域名的配置和管理。对于像百度这样的大型网站，为了方便用户访问，通常会将顶级域名和常见的二级域名都指向相同的服务器或服务器集群。这样，用户无论输入哪种形式的域名，都能访问到网站的内容。
+3. 用户习惯和默认设置：在互联网发展的早期，很多网站都使用`www`作为其网站的前缀，用户也习惯了输入`www`来访问网站。但随着互联网的发展，一些网站开始支持直接使用顶级域名访问，以简化用户的输入。同时，浏览器和操作系统在处理域名时，也会根据默认的网络设置和域名解析规则来尝试访问不同形式的域名。如果用户输入的域名无法直接访问，系统会自动尝试其他常见的域名形式，以确保用户能够访问到目标网站。
+
+%---------------------------------------------------------------------
+%  参考文献设置
+%---------------------------------------------------------------------
+% \addcontentsline{toc}{chapter}{参考文献}
+
+% \begin{thebibliography}{99}
+% \songti \zihao{-4} 	
+% 	\bibitem{Leslie.{1994}}
+% 	Leslie Lamport. LATEX: A Document Preparation System.AddisonWesley, Reading, Massachusetts, second edition, 1994, ISBN 0-201-52983-1.
+	
+% 	\bibitem{Donald.{1984}}
+% 	Donald E. Knuth. The TEXbook, Volume A of Computers and Typesetting,Addison Wesley, Reading, Massachusetts, second edition, 1984,ISBN 0-201-13448-9.
+
+	
+% \end{thebibliography}
+
+%---------------------------------------------------------------------
+%  附录设置
+%---------------------------------------------------------------------
+% \titleformat{\chapter}{\heiti\Large}{附录~\Alph{chapter}}{11pt}{\Large}
+% \titlespacing{\chapter}{0pt}{*-4}{*4}
+
+% \lstset{breaklines}                %自动将长的代码行换行排版
+% \lstset{extendedchars=false}
+% \lstset{language=Matlab}
+% \renewcommand{\thechapter}{附录\Alph{chapter}.}
+% \appendix
+% \begin{appendix}
+	
+	
+
+% \end{appendix}
+		
+
+\end{document}

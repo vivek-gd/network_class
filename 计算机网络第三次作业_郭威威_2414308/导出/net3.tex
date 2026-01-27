@@ -1,0 +1,341 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+%---------------------------------------------------------------------
+%	页眉页脚设置
+%---------------------------------------------------------------------
+\fancypagestyle{plain}{
+	\pagestyle{fancy}      %改变章节首页页眉
+}
+
+\pagestyle{fancy}
+\lhead{\kaishu~``计算机网络''实验报告~}
+\rhead{\kaishu~~实验1}
+\cfoot{\thepage}
+
+%---------------------------------------------------------------------
+%	章节标题设置
+%---------------------------------------------------------------------
+\titleformat{\chapter}{\centering\zihao{-1}\heiti}{实验\chinese{chapter}}{1em}{}
+\titlespacing{\chapter}{0pt}{*0}{*6}
+
+%---------------------------------------------------------------------
+%	摘要标题设置
+%---------------------------------------------------------------------
+\renewcommand{\abstractname}{\zihao{-3} 摘\quad 要}
+
+%---------------------------------------------------------------------
+%	参考文献设置
+%---------------------------------------------------------------------
+\renewcommand{\bibname}{\zihao{2}{\hspace{\fill}参\hspace{0.5em}考\hspace{0.5em}文\hspace{0.5em}献\hspace{\fill}}}
+
+%---------------------------------------------------------------------
+%	引用文献设置为上标
+%---------------------------------------------------------------------
+\makeatletter
+\def\@cite#1#2{\textsuperscript{[{#1\if@tempswa , #2\fi}]}}
+\makeatother
+
+%---------------------------------------------------------------------
+%	目录页设置
+%---------------------------------------------------------------------
+\hypersetup{
+    colorlinks=true, % 设置为true则超链接显示为彩色，false则显示为带边框的框
+    linkcolor=blue, % 链接文本的颜色
+    citecolor=green, % 引用文献链接的颜色
+    filecolor=magenta, % 文件链接的颜色
+    urlcolor=cyan % 网址链接的颜色
+}%设置超链接样式
+\titlecontents{chapter}[0em]{\songti\zihao{-4}}{\thecontentslabel\ }{}
+{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+\titlecontents{section}[2em]{\vspace{0.1\baselineskip}\songti\zihao{-4}}{\thecontentslabel\ }{}
+{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+\titlecontents{subsection}[4em]{\vspace{0.1\baselineskip}\songti\zihao{-4}}{\thecontentslabel\ }{}
+{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+
+\renewcommand\thesection{\arabic{section}}
+\renewcommand\thesubsection{\arabic{section}.\arabic{subsection}}
+\setCJKmainfont[BoldFont = SimHei]{SimSun}
+\begin{document}
+%---------------------------------------------------------------------
+%	封面设置
+%---------------------------------------------------------------------
+\begin{titlepage}
+	\begin{center}
+		
+    \includegraphics[width=1.0\textwidth]{figure/nankai.jpg}\\
+    %\vspace{10mm}
+    %\textbf{\zihao{2}\kaishu{软件学院}}\\[0.8cm]
+    \vspace{50mm}
+    \textbf{\zihao{1}\heiti{ 《计算机网络》实验报告}}\\[1cm]
+    \textbf{\zihao{2}\heiti{ (2024\textasciitilde2025学年第一学期)}}\\[1cm]
+    %\textbf{\zihao{2}\heiti{ 实验1: Wireshark软件使用与ARP协议分析}}\\[2cm]
+	\vspace{\fill}
+	
+\setlength{\extrarowheight}{2mm}
+{\songti\zihao{3}	
+\begin{tabular}{rl}
+
+	{\makebox[4\ccwd][s]{实验名称：}}& ~\kaishu 静态路由、动态路由（RIP、OSPF）\\
+	{\makebox[4\ccwd][s]{学\qquad 院：}}& ~\kaishu 软件学院\\
+		{\makebox[4\ccwd][s]{姓\qquad 名：}}& ~\kaishu 郭威威\\
+
+    {\makebox[4\ccwd][s]{学\qquad 号：}}& ~\kaishu 2414308 \\
+
+	{\makebox[4\ccwd][s]{指导老师：}} & ~\kaishu 张圣林\\
+
+\end{tabular}
+ }\\[2cm]
+\vspace{\fill}
+\zihao{4}
+2024\textasciitilde 2025秋季学期\\
+使用\LaTeX 撰写于
+    \today
+	\end{center}	
+\end{titlepage}
+
+
+%---------------------------------------------------------------------
+%  目录页
+%---------------------------------------------------------------------
+\tableofcontents % 生成目录
+
+%---------------------------------------------------------------------
+%  实验一
+%---------------------------------------------------------------------
+%\chapter*{实验1:Wireshark软件使用与ARP协议分析}
+%\addcontentsline{toc}{chapter}{实验1:Wireshark软件使用与ARP协议分析} % 将实验章节添加到目录
+\setcounter{page}{1}
+\begin{spacing}{1.5}
+\songti\zihao{-4}
+
+%\section{分工情况}
+ %\begin{itemize}
+ %	\item 张三：
+ %	\item 李四：
+ %	\item 六六：
+ %\end{itemize}
+
+\section{静态路由}\label{ux9759ux6001ux8defux7531}
+
+\textbf{静态路由表}
+
+路由器中设置的固定路由表，由系统管理员事先设置好，一般是在系统安装时就根据网络的配置情况预先设定的，不会随着网络结构的改变而改变。
+
+适用于网络规模不大，拓扑结构相对固定的网络，它的特点如下：
+
+①允许对路由行为进行精确控制；
+
+②减少了网络流量；
+
+③是单向的；
+
+④配置相对简单。
+
+在所有的路由表中，静态路由表的优先级最高。
+
+当动态路由表与静态路由表发生冲突时，以静态路由表为准。
+
+\subsection{名称配置图}\label{ux540dux79f0ux914dux7f6eux56fe}
+
+R1 配置图
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118204839927.png}}
+
+R2 配置图
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118205016134.png}}
+
+R3 配置图
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118205107996.png}}
+
+\subsection{配置静态路由地址}\label{ux914dux7f6eux9759ux6001ux8defux7531ux5730ux5740}
+
+\textbf{静态路由配置命令：ip route-static 目的网络号 掩码 下一跳的 ip
+地址}
+
+\textbf{如果路由命令输入错误，在输入命令前加 undo，可以删除配置的路由}
+
+为路由器 R1 的两个接口配置 IP 地址
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118213011989.png}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118213112744.png}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118213203185.png}}
+
+为路由器 R2 的 GE0、GE1 接口配置 IP 地址。
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118213317857.png}}
+
+为路由器 R3 的 GE0、GE1 接口配置 IP 地址。
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118213419631.png}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118213452481.png}}
+
+\subsection{用 disp ip rout
+检查路由表。}\label{ux7528-disp-ip-rout-ux68c0ux67e5ux8defux7531ux8868}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118213526749.png}}
+
+路由表中各字段字段的含义如下：
+
+•Destination/Mask：目的网络 /
+掩码。掩码为32表示一个具体的IP地址，24表示一个C类网络。
+
+•Proto：表示通过什么协议方式学习到的路由信息。①
+Static表示通过静态路由配置方式获得；②
+Direct表示直连网段，即给接口配置IP地址以及掩码，通过IP地址和掩码计算得出网络号；③
+RIP表示通过动态路由协议RIP学习到的路由；④
+OSPF表示通过动态路由协议OSPF协议学习到的路由。
+
+•Pre：表示的是优先级。优先级值越低，该条路由越优先。华为设备默认的优先级为：Direct为0，OSPF为10，Static为60，RIP为100。
+
+\subsection{使用 ping 命令和 traceRT
+命令来验证}\label{ux4f7fux7528-ping-ux547dux4ee4ux548c-tracert-ux547dux4ee4ux6765ux9a8cux8bc1}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241118213633336.png}}
+
+\subsection{icmp报文分析}\label{icmpux62a5ux6587ux5206ux6790}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/code/network/计算机网络第三次作业_郭威威_2414308/image-20241123192305552.png}}
+
+\section{动态路由（RIP）}\label{ux52a8ux6001ux8defux7531ripuxff09}
+
+与静态路由表相对，能够根据网络系统运行情况而进行自动调整，系统管理员不需要像管理静态路由表一样手工进行维护。动态路由表能够实时地适应网络结构变化，当网络发生变化时，路由器会启动其路由算法进行更新。
+
+适用于网络规模大，网络拓扑结构复杂的网络，它的特点如下：
+
+①节点增删时工作量少；
+
+②网络拓扑变化，协议自动调整；
+
+③配置不容易出错；
+
+④对网络扩容性较好；
+
+⑤需要占用相当的路由器资源。
+
+\subsection{输入的命令和输出（截屏）}\label{ux8f93ux5165ux7684ux547dux4ee4ux548cux8f93ux51faux622aux5c4fuxff09}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241122234603638.png}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241122234701506.png}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/image-20241122234832138.png}}
+
+\subsection{路由表截图}\label{ux8defux7531ux8868ux622aux56fe-1}
+
+（R1 路由表截屏）
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/code/network/计算机网络第三次作业_郭威威_2414308/Snipaste_2024-11-23_21-36-58.png}}
+
+（R2 路由表截屏）
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/code/network/计算机网络第三次作业_郭威威_2414308/image-20241123220216346.png}}
+
+（R3 路由表截屏）
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/code/network/计算机网络第三次作业_郭威威_2414308/image-20241123220422538.png}}
+
+\subsection{验证 PC1 和 PC2 可以 ping
+通}\label{ux9a8cux8bc1-pc1-ux548c-pc2-ux53efux4ee5-ping-ux901a}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/code/network/计算机网络第三次作业_郭威威_2414308/image-20241123220522266.png}}
+
+\section{动态路由（OSPF）}\label{ux52a8ux6001ux8defux7531ospfuxff09}
+
+\subsection{输入命令截图}\label{ux8f93ux5165ux547dux4ee4ux622aux56fe}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/code/network/计算机网络第三次作业_郭威威_2414308/image-20241123220601023.png}}
+
+\subsection{路由表截图}\label{ux8defux7531ux8868ux622aux56fe-2}
+
+（R1 路由表截屏）
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/code/network/计算机网络第三次作业_郭威威_2414308/image-20241123220647079.png}}
+
+（R2 路由表截屏）
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/code/network/计算机网络第三次作业_郭威威_2414308/image-20241123220710962.png}}
+
+（R3 路由表截屏）
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/code/network/计算机网络第三次作业_郭威威_2414308/image-20241123220739172.png}}
+
+\subsection{网络收敛ping}\label{ux7f51ux7edcux6536ux655bping}
+
+\pandocbounded{\includegraphics[keepaspectratio]{D:/Desktop/code/network/计算机网络第三次作业_郭威威_2414308/image-20241123220848002.png}}
+
+\section{遇到问题}\label{ux9047ux5230ux95eeux9898}
+
+实验操作PDF里在进行rip，ospf配置时没有说明删除静态路由配置。
+
+\section{解决方案}\label{ux89e3ux51b3ux65b9ux6848}
+
+按照PPT删除静态路由后重做rip,ospf实验。
+
+\end{document}
